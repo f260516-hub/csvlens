@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Lens: instant insight into any spreadsheet</title>
+<meta name="description" content="Drop in a CSV file and get column statistics, charts, correlations, regression and filters instantly. Your data never leaves your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CSV Lens</h1>
+  <p>Drop a CSV file to see what's in it: every column summarised, charted and compared. Nothing is uploaded.</p>
+</header>
+<main>
+  <section id="drop" class="drop">
+    <p><b>Drop a .csv file here</b> or</p>
+    <div class="row"><label class="button primary">Choose a file<input id="file" type="file" accept=".csv,.tsv,.txt,text/csv" hidden></label><button id="sample">Use sample shop sales</button></div>
+    <p id="meta" class="muted small"></p>
+  </section>
+  <section id="workspace" hidden>
+    <div class="card">
+      <div class="row"><input id="filter" placeholder='Filter rows, e.g.  city = Lahore and amount > 1000' spellcheck="false"><span id="filter-msg" class="muted small"></span></div>
+    </div>
+    <div class="card"><h2>Columns</h2><div id="columns" class="columns"></div></div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Correlations</h2>
+        <p class="muted small">Pearson correlation between numeric columns. Click a square to plot that pair.</p>
+        <div id="heatmap"></div>
+      </div>
+      <div class="card">
+        <h2>Compare two columns</h2>
+        <div class="row"><label>X <select id="sx"></select></label><label>Y <select id="sy"></select></label></div>
+        <div id="scatter"></div>
+        <p id="reg" class="muted small"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Group and total</h2>
+      <div class="row"><label>Group by <select id="gk"></select></label><label><select id="gagg"><option value="sum">sum</option><option value="mean">average</option><option value="count">count</option><option value="max">max</option><option value="min">min</option></select> of <select id="gv"></select></label></div>
+      <div id="groups"></div>
+    </div>
+    <div class="card"><h2>Rows <span id="rowcount" class="muted"></span></h2><div class="tablewrap"><table id="preview"></table></div></div>
+  </section>
+</main>
+<footer>MIT licensed. <a href="https://github.com/f260516-hub/csvlens">Source on GitHub</a></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

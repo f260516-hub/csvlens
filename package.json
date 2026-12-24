@@ -1,0 +1,9 @@
+{
+  "name": "csvlens",
+  "version": "1.0.0",
+  "description": "Drop in any CSV and get instant charts, statistics, correlations and filters, all computed in your browser",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
